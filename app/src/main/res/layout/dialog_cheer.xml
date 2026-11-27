@@ -8,18 +8,18 @@
     android:orientation="vertical"
     android:padding="30dp">
 
-    <ImageView
+    <TextView
         android:id="@+id/cheer_icon"
-        android:layout_width="78dp"
-        android:layout_height="78dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/ic_celebrate" />
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="👏"
+        android:textSize="66sp" />
 
     <TextView
         android:id="@+id/cheer_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="10dp"
         android:gravity="center"
         android:textColor="@color/rose"
         android:textSize="25sp"

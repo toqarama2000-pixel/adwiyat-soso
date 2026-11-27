@@ -13,6 +13,8 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.Animation;
+import android.view.animation.RotateAnimation;
 import android.view.Window;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -101,7 +103,7 @@ public class MainActivity extends Activity {
     // ---------------- الرسم ----------------
 
     private void render() {
-        greet.setText(greeting());
+        greet.setText(Greet.line());
         today.setText(arabicDate());
 
         int total = Meds.total();
@@ -311,6 +313,16 @@ public class MainActivity extends Activity {
             }
         });
 
+        TextView clap = view.findViewById(R.id.cheer_icon);
+        RotateAnimation shake = new RotateAnimation(
+                -14f, 14f,
+                Animation.RELATIVE_TO_SELF, 0.5f,
+                Animation.RELATIVE_TO_SELF, 0.5f);
+        shake.setDuration(230);
+        shake.setRepeatCount(allDone ? 13 : 7);
+        shake.setRepeatMode(Animation.REVERSE);
+        clap.startAnimation(shake);
+
         dialog.show();
 
         final long wait = allDone ? 4200L : 2600L;
@@ -323,14 +335,6 @@ public class MainActivity extends Activity {
     }
 
     // ---------------- مساعدات ----------------
-
-    private String greeting() {
-        int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        if (h >= 4 && h < 11)  return "صباح الخير سوسو";
-        if (h >= 11 && h < 15) return "نهارك سعيد سوسو";
-        if (h >= 15 && h < 22) return "مسا الخير سوسو";
-        return "تصبحي ع خير سوسو";
-    }
 
     private String arabicDate() {
         try {

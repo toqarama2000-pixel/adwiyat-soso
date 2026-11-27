@@ -22,6 +22,7 @@ public final class Store {
     private static final String PREFS     = "soso";
     private static final String KEY_LOG   = "log";
     private static final String KEY_TIMES = "times";
+    private static final String KEY_SCROLL = "scroll_period";
     private static final int    KEEP_DAYS = 40;
 
     private Store() { }
@@ -54,6 +55,15 @@ public final class Store {
         JSONArray arr = new JSONArray();
         for (int v : t) arr.put(v);
         prefs(c).edit().putString(KEY_TIMES, arr.toString()).apply();
+    }
+
+    /** آخر وقت نزّلنا الويدجت عنده — عشان ما نلخبطها وهي بتسحب */
+    public static int lastScrollPeriod(Context c) {
+        return prefs(c).getInt(KEY_SCROLL, -1);
+    }
+
+    public static void setLastScrollPeriod(Context c, int period) {
+        prefs(c).edit().putInt(KEY_SCROLL, period).apply();
     }
 
     public static String timeLabel(int minutes) {

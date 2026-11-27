@@ -33,6 +33,15 @@
             android:label="@string/times_title" />
 
         <activity
+            android:name=".TapActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/TapTheme" />
+
+        <activity
             android:name=".AlertActivity"
             android:exported="false"
             android:excludeFromRecents="true"
@@ -46,7 +55,6 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.voltsoso.adwiyat.TOGGLE" />
                 <action android:name="com.voltsoso.adwiyat.REFRESH" />
             </intent-filter>
             <meta-data
