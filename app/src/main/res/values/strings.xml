@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أدوية سوسو</string>
+    <string name="widget_desc">أدوية سوسو — تكبسي ع الدوا من الشاشة مباشرة</string>
+    <string name="times_title">أوقات الدوا</string>
+    <string name="change_times">تغيير الأوقات</string>
+    <string name="undo">تراجع</string>
+    <string name="yes_not_taken">نعم، ما أخذتها</string>
+    <string name="no_taken">لا، أخذتها</string>
+    <string name="open_and_mark">افتحي وحدّدي</string>
+    <string name="snooze">ذكّريني بعد ١٠ دقايق</string>
+    <string name="all_done">ما شاء الله خلّصتِ كل أدوية اليوم</string>
+    <string name="no_meds">ما في أدوية بهاد الوقت</string>
+    <string name="scroll_hint">اسحبي لفوق وتحت لباقي الأدوية</string>
+    <string name="save">حفظ</string>
+    <string name="back">رجوع</string>
+    <string name="last_seven">آخر ٧ أيام</string>
+    <string name="now">هلأ</string>
+    <string name="notif_channel">تنبيه وقت الدوا</string>
+</resources>

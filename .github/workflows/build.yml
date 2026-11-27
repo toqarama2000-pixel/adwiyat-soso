@@ -1,0 +1,46 @@
+name: بناء التطبيق
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز جافا
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: تجهيز Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: بناء الـ APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: رفع الـ APK كملف مرفق
+        uses: actions/upload-artifact@v4
+        with:
+          name: adwiyat-soso-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: نشر الـ APK كرابط تنزيل مباشر
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk -y --cleanup-tag || true
+          gh release create apk \
+            app/build/outputs/apk/debug/app-debug.apk \
+            --title "أدوية سوسو — آخر نسخة" \
+            --notes "نزّلي الملف app-debug.apk وركّبيه ع التلفون."
